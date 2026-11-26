@@ -1,0 +1,6 @@
+build_report.json
+*.aux
+*.log
+.venv/
+__pycache__/
+.DS_Store

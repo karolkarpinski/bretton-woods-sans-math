@@ -1,0 +1,108 @@
+% !TEX program = lualatex
+% Specimen of Bretton Woods Sans Math Light / ExtraLight (made by build_light_math.py) next to Noto Sans Math Regular.
+% Build FROM THIS DIRECTORY (fontspec paths are relative):   lualatex specimen.tex
+% The log must not contain "Missing character".
+\documentclass[10pt]{article}
+\usepackage[letterpaper,landscape,top=0.55in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}
+\usepackage{amsmath}
+\usepackage[mathrm=sym]{unicode-math}
+\usepackage{xcolor,graphicx,adjustbox}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\tracinglostchars=2
+
+\setmainfont{OpenSans}[Path=./sources/open-sans/,Extension=.ttf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic,
+  FontFace={l}{n}{*-Light}]
+% One \setmathfont per maths font; the lighter weights are maths versions, so no symbol-font slots are used up.
+\setmathfont{NotoSansMath-Regular.ttf}[Path=./sources/noto-sans-math/]
+\setmathfont{BrettonWoodsSansMath-Light.otf}[Path=./fonts/,version=light]
+\setmathfont{BrettonWoodsSansMath-ExtraLight.otf}[Path=./fonts/,version=extralight]
+
+\definecolor{accent}{HTML}{872C8F}
+\definecolor{ink}{HTML}{0A1520}
+\definecolor{muted}{HTML}{6B7279}
+\color{ink}
+
+\newcommand{\capslabel}[1]{{\fontsize{7.5}{9}\selectfont\color{muted}#1}}
+\newcommand{\head}[1]{\par\vspace{7pt}{\color{accent}\rule{\linewidth}{1pt}}\par\vspace{3pt}%
+  {\color{accent}\bfseries\fontsize{10.5}{13}\selectfont #1}\par\vspace{5pt}}
+% \tri{maths}: the same display-style maths in Regular, Light and ExtraLight, side by side
+% Each column is a third of the text width (set at \begin{document}, once geometry has set it). Its maths is one
+% unbreakable line, scaled down when it is wider than the column; the three weights get the same scale.
+\newlength{\colw}\AtBeginDocument{\setlength{\colw}{0.32\linewidth}}
+\newcommand{\fit}[1]{\adjustbox{max width=\linewidth}{#1}}
+\newcommand{\one}[3]{\begin{minipage}[t]{\colw}\capslabel{#1}\par\vspace{3pt}\mathversion{#2}\centering\fit{$\displaystyle #3$}\par\end{minipage}}
+\newcommand{\tri}[1]{\par\noindent\one{REGULAR (NOTO SANS MATH)}{normal}{#1}\hfill\one{LIGHT}{light}{#1}\hfill\one{EXTRALIGHT}{extralight}{#1}\par\vspace{9pt}}
+% \stack{maths}: full-width rows, one per weight
+\newcommand{\rowlabel}[1]{\makebox[0.9in][l]{\fontsize{8.5}{10}\selectfont\color{muted}#1}}
+\newcommand{\stackrow}[3]{\par\noindent\parbox[c]{0.9in}{\rowlabel{#1}}\mathversion{#2}\parbox[c]{\dimexpr\linewidth-0.9in\relax}{#3}\par\vspace{4pt}}
+\newcommand{\stack}[1]{\stackrow{Regular}{normal}{#1}\stackrow{Light}{light}{#1}\stackrow{ExtraLight}{extralight}{#1}}
+
+% Two textbook formulas from development economics: the Foster-Greer-Thorbecke poverty index and a project's NPV.
+\newcommand{\fgt}{P_\alpha = \frac{1}{N}\sum_{i=1}^{q} \underbrace{\left(\frac{z - y_i}{z}\right)^{\!\alpha}}_{\text{shortfall}}
+  \qquad \mathrm{NPV} = \sum_{t=0}^{T} \frac{B_t - C_t}{(1+r)^t} \;=\; -C_0 + \underbrace{\sum_{t=1}^{T} \frac{\Delta y_t\,\phi_t}{(1+\delta)^{t}}}_{\text{benefit stream}}}
+
+\begin{document}
+{\fontseries{l}\selectfont\fontsize{20}{24}\selectfont Bretton Woods Sans Math Light and ExtraLight\par}\vspace{2pt}
+{\fontsize{9}{12}\selectfont\color{muted}Lighter weights of Noto Sans Math, built by \texttt{build\_light\_math.py}. Regular is the
+original Noto Sans Math. Body text and the \textbackslash text labels are Open Sans Regular.\par}
+
+\head{1\quad At actual size, under body text at 10 pt}
+{\fontsize{10}{14.5}\selectfont\hspace*{0.9in}The poverty gap index averages each poor person's shortfall from the poverty line $z$.\par}\vspace{2pt}
+\stack{$\displaystyle \fgt$}
+
+\head{2\quad The same, enlarged}
+\stack{\resizebox{0.97\linewidth}{!}{$\displaystyle \fgt$}}
+
+\newpage
+\head{3\quad Fractions and radicals}
+\tri{\frac{a+b}{c-d} \;=\; \frac{1}{2}\,\frac{\partial^2 f}{\partial x\,\partial y}
+   \qquad \tfrac{3}{4}x \qquad \cfrac{1}{1+\cfrac{1}{1+x}}}
+\tri{\sqrt{2} \quad \sqrt{x^2+y^2} \quad \sqrt{\frac{a}{b}} \quad \sqrt{\frac{\dfrac{a}{b}}{\dfrac{c}{d}}}
+   \quad \sqrt[3]{\dfrac{\dfrac{a}{b}+\dfrac{c}{d}}{1+\dfrac{\dfrac{p}{q}}{\dfrac{r}{s}}}} \quad \sqrt[n]{1+x}}
+
+\head{4\quad Delimiters: \textbackslash left\,\ldots\textbackslash right and fixed sizes up to \textbackslash Bigg}
+\tri{\left(\frac{a}{b}\right) \left[\frac{\dfrac{a}{b}}{\dfrac{c}{d}}\right] \left\{\frac{\dfrac{\dfrac{a}{b}}{c}}{\dfrac{\dfrac{d}{e}}{f}}\right\}
+   \left\langle\frac{\dfrac{a}{b}}{\dfrac{c}{d}}\right\rangle \left|\frac{\dfrac{a}{b}}{\dfrac{c}{d}}\right| \left\lfloor\frac{\dfrac{a}{b}}{c}\right\rceil}
+\tri{( \bigl( \Bigl( \biggl( \Biggl( \;x\; \Biggr) \biggr) \Bigr) \bigr) ) \quad
+   [ \bigl[ \Bigl[ \biggl[ \Biggl[ \;x\; \Biggr] \biggr] \Bigr] \bigr] ] \quad
+   \{ \bigl\{ \Bigl\{ \biggl\{ \Biggl\{ \;x\; \Biggr\} \biggr\} \Bigr\} \bigr\} \}}
+\tri{| \bigl| \Bigl| \biggl| \Biggl| \;x\; \Biggr\| \biggr\| \Bigr\| \bigr\| \| \quad
+   \langle \bigl\langle \Bigl\langle \biggl\langle \Biggl\langle \;x\; \Biggr\rangle \biggr\rangle \Bigr\rangle \bigr\rangle \rangle \quad
+   / \bigl/ \Bigl/ \biggl/ \Biggl/ \quad \Biggl\lceil \biggl\lfloor x \biggr\rfloor \Biggr\rceil}
+
+\head{5\quad Big operators in display and text style}
+\tri{\sum_{i=1}^{n} a_i \quad \prod_{k=0}^{\infty} b_k \quad \int_{0}^{1} f(x)\,dx \quad \oint_{C} \quad \iint_{D}
+   \quad \bigcup_{i} A_i \quad \bigoplus_{j} V_j}
+\par\noindent\begin{minipage}[t]{\colw}\mathversion{normal}\centering\fit{Text style: $\sum_{i=1}^{n} a_i$, $\prod_{k} b_k$, $\int_0^1 f(x)\,dx$, $\bigcup_i A_i$}\end{minipage}\hfill
+\begin{minipage}[t]{\colw}\mathversion{light}\centering\fit{Text style: $\sum_{i=1}^{n} a_i$, $\prod_{k} b_k$, $\int_0^1 f(x)\,dx$, $\bigcup_i A_i$}\end{minipage}\hfill
+\begin{minipage}[t]{\colw}\mathversion{extralight}\centering\fit{Text style: $\sum_{i=1}^{n} a_i$, $\prod_{k} b_k$, $\int_0^1 f(x)\,dx$, $\bigcup_i A_i$}\end{minipage}\par
+
+\newpage
+\head{6\quad Long braces, brackets, bars and arrows}
+\tri{\underbrace{a_1 + a_2 + a_3 + \cdots + a_{n-1} + a_n}_{n\text{ terms}} \qquad \overbrace{x + y + z}^{3}}
+\tri{\overbrace{b_1 \times b_2 \times b_3 \times b_4 \times \cdots \times b_{m-1} \times b_m}^{m\text{ factors}} \quad
+   \underbrace{x+y}_{2}}
+\tri{\overline{a+b+c+d} \quad \underline{a+b+c} \quad \overbracket{a+b+c} \quad \widehat{a+b+c} \quad \widetilde{abc}
+   \quad \overrightarrow{AB\,CD}}
+\tri{A \xrightarrow{\;f\circ g\;} B \xleftarrow[\text{below}]{} C \quad a \longrightarrow b \rightarrow c \Rightarrow d \mapsto e
+   \leftrightarrow f \uparrow g \downarrow h}
+
+\head{7\quad Matrices with large brackets}
+\tri{\begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \\ a_{41} & a_{42} & a_{43} \\ a_{51} & a_{52} & a_{53} \end{pmatrix}
+   \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 2 & 3 \\ 4 & 5 \\ 6 & 7 \\ 8 & 9 \end{bmatrix}
+   \begin{Bmatrix} x \\ y \\ z \\ w \\ u \\ v \\ t \end{Bmatrix}
+   \begin{vmatrix} a & b \\ c & d \\ e & f \\ g & h \end{vmatrix}}
+
+\head{8\quad Greek, digits, primes, sub- and superscripts}
+\tri{\alpha\beta\gamma\delta\epsilon\varepsilon\zeta\eta\theta\vartheta\iota\kappa\lambda\mu\nu\xi\pi\varpi\rho\varrho\sigma\varsigma\tau\upsilon\phi\varphi\chi\psi\omega}
+\tri{\Gamma\Delta\Theta\Lambda\Xi\Pi\Sigma\Upsilon\Phi\Psi\Omega \quad
+   \symup{\alpha\beta\gamma\delta\mu\pi\sigma\phi\omega} \quad 0123456789}
+\tri{f'(x) + g''(y) + h'''(z) \quad x_i^2 + y_{jk}^{n+1} + z_{a_b}^{c^d} \quad e^{-x^2/2} \quad
+   a_{\max}^{\min} \quad A_g^{\text{new}} \quad 2^{2^{2^x}}}
+\tri{a \le b \ge c \ne d \approx e \equiv f \sim g \in H \subset I \subseteq J \cup K \cap L \times M \cdot N \pm 1
+   \quad \forall x\, \exists y \quad \partial\,\nabla\,\infty}
+\tri{\hat{a}\,\bar{b}\,\tilde{c}\,\vec{d}\,\dot{e}\,\ddot{f}\,\check{g} \quad \mathcal{ABCLNR} \quad \mathbb{ENRQZC}
+   \quad \mathfrak{ABg} \quad \symbf{Ax}=\symbf{b} \quad \symsfup{Sans}\;\symtt{mono}}
+\end{document}
